@@ -1,0 +1,147 @@
+@use "sass:math";
+
+// =================================================================
+// Variables
+// =================================================================
+
+// --- Layout ---
+$site-width: 402px;
+$inner-gutter: 20px;
+
+// --- Spacing ---
+$space-xs: 0.25rem; // 4px
+$space-s: 0.5rem; // 8px
+$space-m: 1rem; // 16px
+$space-l: 1.5rem; // 24px
+$space-xl: 2rem; // 32px
+$space-xxl: 2.5rem; // 40px
+$space-xxxl: 3rem; // 48px
+
+// --- Colors ---
+$color-text: #fff;
+$color-base: #000;
+$color-main: #000;
+$color-accent: #fff;
+$color-bg: #000;
+
+// --- Typography ---
+$font-size-base: 16;
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+$font-family-mincho: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+
+// --- Breakpoints ---
+$breakpoints: (
+    "tablet": 768px,
+    "desktop": 1024px
+);
+
+
+// =================================================================
+// Functions
+// =================================================================
+
+// pxをremに変換する
+@function rem($px-value) {
+    @return #{math.div($px-value, $font-size-base)}rem;
+}
+
+// XDのトラッキング値をemに変換する
+@function ls($xd-value) {
+    @return #{math.div($xd-value, 1000)}em;
+}
+
+
+// =================================================================
+// Mixins
+// =================================================================
+
+// メディアクエリ (モバイルファースト)
+@mixin mq($breakpoint: desktop) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+// インナー幅の指定
+// 左右20pxを確保しつつ、親要素の幅を超えない
+@mixin inner($gutter: $inner-gutter) {
+    width: calc(100% - #{$gutter * 2});
+    margin-inline: auto;
+}
+
+
+// =================================================================
+// Base
+// =================================================================
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    background-color: $color-bg;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background-color: $color-bg;
+    color: $color-text;
+    font-family: $font-family-gothic;
+    font-size: rem($font-size-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+
+// =================================================================
+// Layout
+// =================================================================
+
+// サイト全体をスマートフォン幅に固定。広い画面では中央に配置。
+.site-wrapper {
+    width: 100%;
+    max-width: $site-width;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-inline: auto;
+    overflow: clip;
+    background-color: $color-bg;
+}
+
+.main {
+    min-height: inherit;
+}
+
+.inner {
+    @include inner;
+}
