@@ -45,6 +45,19 @@ button {
   background: #000;
 }
 
+.site-select {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 25.125rem;
+  height: 100vh;
+  height: 100svh;
+  margin-inline: auto;
+  overflow: hidden;
+  background: #000;
+}
+
 .main {
   display: flex;
   flex: 1;
@@ -52,7 +65,9 @@ button {
   min-height: 0;
 }
 
-.site-header {
+.site-header__inner {
+  width: calc(100% - 2.5rem);
+  margin-inline: auto;
   flex: 0 0 auto;
   display: flex;
   justify-content: center;
@@ -186,5 +201,68 @@ button {
 
 .featured-card.no-transition {
   transition: none !important;
+}
+
+.gallery {
+  display: grid;
+  margin: 3.125rem auto;
+  width: 18.75rem;
+  height: 18.75rem;
+  border-radius: 1.25rem;
+  background: #fff;
+}
+.gallery__inner {
+  width: calc(100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.groups__inner {
+  width: calc(100% - 2.5rem);
+  margin-inline: auto;
+}
+.groups-to {
+  color: #fff;
+  font-weight: bold;
+}
+.groups__list {
+  margin-top: 0.9375rem;
+  display: grid;
+  gap: 15px;
+}
+.groups__unit {
+  background-color: #32f20b;
+  padding: 0.9375rem 1.25rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.9375rem;
+  border-radius: 1.25rem;
+}
+.groups__unit img {
+  width: 40px;
+  border-radius: 0.4375rem;
+}
+
+.btns {
+  display: flex;
+  justify-content: space-between;
+}
+.btns__cancel {
+  background-color: #ff0060;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  padding: 0.3125rem 0.9375rem;
+  width: 3.4375rem;
+  border-radius: 100%;
+}
+.btns__check {
+  background-color: #ff0060;
+  color: #fff;
+  font-size: 2rem;
+  font-weight: bold;
+  padding: 0.3125rem 0.9375rem;
+  width: 3.4375rem;
+  border-radius: 100%;
 }
 /*# sourceMappingURL=meso.css.map */

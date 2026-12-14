@@ -76,6 +76,19 @@ button {
     background: $color-bg;
 }
 
+.site-select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: $site-width;
+    height: 100vh;
+    height: 100svh;
+    margin-inline: auto;
+    overflow: hidden;
+    background: $color-bg;
+}
+
 .main {
     display: flex;
     flex: 1;
@@ -84,10 +97,14 @@ button {
 }
 
 .site-header {
-    flex: 0 0 auto;
-    display: flex;
-    justify-content: center;
-    padding-top: rem(18);
+    &__inner {
+        @include inner();
+
+        flex: 0 0 auto;
+        display: flex;
+        justify-content: center;
+        padding-top: rem(18);
+    }
 }
 
 .site-logo {
@@ -222,4 +239,75 @@ button {
 // 初期表示・無限ループの位置補正時は拡大縮小アニメーションを無効化
 .featured-card.no-transition {
     transition: none !important;
+}
+
+.gallery {
+    display: grid;
+    margin: rem(50) auto;
+    width: rem(300);
+    height: rem(300);
+    border-radius: rem(20);
+    background: $color-white;
+
+    &__inner {
+        @include inner();
+    }
+}
+
+.groups {
+
+    &__inner {
+        @include inner();
+    }
+
+    &-to {
+        color: $color-white;
+        font-weight: bold;
+    }
+
+    &__list {
+        margin-top: rem(15);
+        display: grid;
+        gap: 15px;
+    }
+
+    &__unit {
+        background-color: $color-neon-green;
+        padding: rem(15) rem(20);
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: rem(15);
+        border-radius: rem(20);
+
+        img {
+            width: 40px;
+            border-radius: rem(7);
+        }
+    }
+}
+
+.btns {
+    display: flex;
+    justify-content: space-between;
+
+    &__cancel {
+        background-color: $color-accent-pink;
+        color: $color-white;
+        font-size: rem(32);
+        font-weight: bold;
+        padding: rem(5) rem(15);
+        width: rem(55);
+        border-radius: 100%;
+    }
+
+    &__check {
+        background-color: $color-accent-pink;
+        color: $color-white;
+        font-size: rem(32);
+        font-weight: bold;
+        padding: rem(5) rem(15);
+        width: rem(55);
+        border-radius: 100%;
+    }
 }
