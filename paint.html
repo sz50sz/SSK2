@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>doodo | お絵描き</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/the-new-css-reset/css/reset.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./css/zumono.min.css">
+</head>
+
+<body>
+
+    <div class="site-wrapper">
+
+        <main class="main">
+
+            <!-- ヘッダー -->
+            <header class="site-header">
+                <h1 class="site-logo">
+                    <img src="images/doodo_logo.webp" alt="doodo">
+                </h1>
+            </header>
+
+            <!-- お絵描き -->
+            <section class="drawing">
+                <div class="drawing__inner">
+
+                    <!-- キャンバス -->
+                    <div class="drawing__canvas">
+                        <canvas id="canvas"></canvas>
+                    </div>
+
+                    <!-- ペン設定 -->
+                    <div class="drawing__tools">
+
+                        <div class="tools">
+
+                            <!-- カラーパレット -->
+                            <div class="tools__colors">
+                                <button class="tools__color is-active" type="button" data-color="#000000"
+                                    style="--pen-color: #000000;" aria-label="黒"></button>
+                                <button class="tools__color" type="button" data-color="#ff5555"
+                                    style="--pen-color: #ff5555;" aria-label="赤"></button>
+                                <button class="tools__color" type="button" data-color="#ffcc33"
+                                    style="--pen-color: #ffcc33;" aria-label="黄色"></button>
+                                <button class="tools__color" type="button" data-color="#32f20b"
+                                    style="--pen-color: #32f20b;" aria-label="緑"></button>
+                                <button class="tools__color" type="button" data-color="#5599ff"
+                                    style="--pen-color: #5599ff;" aria-label="青"></button>
+                                <button class="tools__color" type="button" data-color="#cc77ee"
+                                    style="--pen-color: #cc77ee;" aria-label="紫"></button>
+                            </div>
+
+                            <!-- ペンの太さ -->
+                            <div class="tools__size">
+                                <div class="tools__sizes">
+                                    <button class="tools__size-button is-active" type="button" data-size="2"
+                                        aria-label="太さ1"></button>
+                                    <button class="tools__size-button" type="button" data-size="5"
+                                        aria-label="太さ2"></button>
+                                    <button class="tools__size-button" type="button" data-size="8"
+                                        aria-label="太さ3"></button>
+                                    <button class="tools__size-button" type="button" data-size="12"
+                                        aria-label="太さ4"></button>
+                                    <button class="tools__size-button" type="button" data-size="20"
+                                        aria-label="太さ5"></button>
+                                </div>
+                            </div>
+
+                            <!-- 消しゴム -->
+                            <button class="tools__eraser" type="button" id="eraser">
+                                消しゴム
+                            </button>
+
+                            <!-- 一括削除 -->
+                            <button class="tools__clear" type="button" id="clearButton">
+                                すべて消す
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 完成ボタン -->
+                    <button class="drawing__done" type="button" id="done">
+                        <span class="drawing__done-title">done</span>
+                        <span class="drawing__done-text">かんせい！</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- 下部メニュー -->
+        <nav class="bottom-nav" aria-label="メインメニュー">
+            <button class="bottom-nav__button" type="button" aria-label="通知">🔔</button>
+            <button class="bottom-nav__button" type="button" aria-label="編集">✏️</button>
+            <button class="bottom-nav__button bottom-nav__button--add" type="button" aria-label="追加">＋</button>
+        </nav>
+    </div>
+    <script src="./zumono.js"></script>
+</body>
+
+</html>
