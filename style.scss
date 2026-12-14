@@ -262,3 +262,121 @@ button {
 .featured-card.no-transition {
     transition: none !important;
 }
+
+// Room creation menu and dialogs
+.add-menu {
+    position: absolute;
+    right: rem(20);
+    bottom: rem(10);
+    z-index: 4;
+    width: rem(216);
+    padding: rem(22) 0;
+    overflow: hidden;
+    border-radius: rem(30);
+    background: rgba($color-white, 0.94);
+    backdrop-filter: blur(rem(12));
+
+    &[hidden] { display: none; }
+}
+
+.add-menu__item {
+    display: block;
+    width: 100%;
+    min-height: rem(44);
+    padding: rem(8) rem(22);
+    border: 0;
+    background: transparent;
+    color: $color-black;
+    text-align: left;
+    font-size: rem(16);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: rem(20);
+    background: rgba($color-black, 0.68);
+
+    &[hidden] { display: none; }
+}
+
+.room-modal {
+    width: 100%;
+    padding: rem(18) rem(20) rem(24);
+    border-radius: rem(30);
+    background: #f5f5f5;
+}
+
+.room-modal__heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: rem(34);
+    margin-bottom: rem(20);
+}
+
+.room-modal__title {
+    margin: 0;
+    color: $color-black;
+    font-size: rem(16);
+    font-weight: 700;
+}
+
+.room-modal__confirm {
+    position: absolute;
+    top: 50%;
+    right: rem(2);
+    display: grid;
+    width: rem(32);
+    height: rem(32);
+    padding: 0;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 50%;
+    background: $color-accent-pink;
+    color: $color-white;
+    font-size: rem(23);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.room-modal__input {
+    width: 100%;
+    height: rem(42);
+    padding: 0 rem(20);
+    border: 0;
+    border-radius: rem(999);
+    outline: none;
+    background: $color-white;
+    color: $color-black;
+    font: inherit;
+    font-size: rem(12);
+
+    &:focus-visible { outline: rem(2) solid $color-accent-pink; }
+}
+
+.room-modal__error {
+    min-height: rem(16);
+    margin: rem(5) rem(12) 0;
+    color: $color-accent-pink;
+    font-size: rem(11);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: rem(1);
+    height: rem(1);
+    padding: 0;
+    margin: rem(-1);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
