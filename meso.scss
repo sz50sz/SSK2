@@ -1,0 +1,225 @@
+@use "sass:math";
+
+// Base Variables
+$font-size-base: 16;
+
+// Functions
+@function rem($px-value) {
+    @return math.div($px-value, $font-size-base) * 1rem;
+}
+
+// Variables
+$site-width: rem(402);
+$inner-gutter: rem(20);
+$color-black: #000;
+$color-white: #fff;
+$color-text: $color-black;
+$color-bg: $color-black;
+$color-neon-green: #32f20b;
+$color-accent-pink: #ff0060;
+$color-placeholder: #dedede;
+$color-nav-background: rgba($color-white, 0.7);
+$font-family-gothic: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+
+// Mixins
+@mixin inner($gutter: $inner-gutter) {
+    width: calc(100% - #{$gutter * 2});
+    margin-inline: auto;
+}
+
+// Base
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: rem(320);
+    background: $color-bg;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-width: rem(320);
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background: $color-bg;
+    color: $color-text;
+    font-family: $font-family-gothic;
+    font-size: rem($font-size-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+}
+
+// Layout
+.site-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: $site-width;
+    height: 100vh;
+    height: 100svh;
+    margin-inline: auto;
+    overflow: hidden;
+    background: $color-bg;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.site-header {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    padding-top: rem(18);
+}
+
+.site-logo {
+    width: rem(230);
+    margin: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+// Horizontal featured cards
+.featured {
+    flex: 0 0 auto;
+    width: 100%;
+    margin-top: rem(50);
+}
+
+.featured__scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: rem(18);
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc((100% - rem(260)) / 2);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    margin-top: rem(50);
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.featured__track {
+    display: flex;
+    align-items: center;
+    gap: rem(22);
+    width: max-content;
+    padding-inline: max(0, calc((100vw - rem(260)) / 2));
+}
+
+.featured-card {
+    position: relative;
+    flex: 0 0 rem(260);
+    width: rem(260);
+    height: rem(260);
+    overflow: hidden;
+    border-radius: rem(20);
+    background: #f7c9dc;
+    scroll-snap-align: center;
+    transform-origin: center center;
+    transform: scale(.88);
+    transition: transform .28s ease;
+
+    &.is-active {
+        transform: scale(1.115);
+    }
+}
+
+.featured-group__label {
+    display: block;
+    width: fit-content;
+    max-width: calc(100% - #{rem(40)});
+    margin-inline: auto;
+    padding: rem(15) rem(20);
+    border-radius: rem(100);
+    background-color: $color-accent-pink;
+    color: $color-white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.featured__btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: rem(60) auto 0;
+    padding: rem(20) rem(105);
+    background-color: $color-neon-green;
+    color: $color-black;
+    text-align: center;
+    border-radius: rem(100);
+    font-weight: bold;
+    cursor: pointer;
+
+    &-en {
+        font-size: rem(20);
+    }
+
+    &-jp {
+        font-size: rem(12);
+    }
+}
+
+// Bottom navigation
+.bottom-nav {
+    position: absolute;
+    right: rem(20);
+    bottom: rem(10);
+    left: rem(20);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: rem(58);
+    border-radius: rem(999);
+    background: $color-nav-background;
+}
+
+.bottom-nav__button {
+    display: grid;
+    width: rem(64);
+    height: 100%;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: $color-black;
+    font-size: rem(27);
+    cursor: pointer;
+
+    &--add {
+        font-size: rem(42);
+        font-weight: 300;
+        line-height: 1;
+    }
+}
+
+// 初期表示・無限ループの位置補正時は拡大縮小アニメーションを無効化
+.featured-card.no-transition {
+    transition: none !important;
+}
