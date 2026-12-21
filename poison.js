@@ -156,19 +156,20 @@
         name.textContent = room.name;
         link.append(icon, name);
         item.append(link);
-        list.append(item);
+        if (list) {
+            list.append(item);
+            if (isNew) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+        }
 
         window.addFeaturedRoom?.(room);
-        if (isNew) {
-            list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-
-        }
     };
 
     // 仮置きしていた「グループ名」は初期ルームとして扱わず、作成済みルームだけを表示する。
     let rooms = readRooms().filter(room => !room.seeded && room.name !== 'グループ名');
     saveRooms(rooms);
     rooms.forEach(room => addRoomToView(room));
+
+    if (!addButton || !addMenu || !backdrop || !modalTitle || !confirmButton || !form || !input || !inputLabel || !error) return;
 
     addButton.addEventListener('click', () => {
         const willOpen = addMenu.hidden;

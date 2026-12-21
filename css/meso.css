@@ -80,7 +80,6 @@ button {
   width: 14.375rem;
   margin: 0;
 }
-
 .site-logo img {
   display: block;
   width: 100%;
@@ -104,7 +103,6 @@ button {
   overscroll-behavior-x: contain;
   margin-top: 3.125rem;
 }
-
 .featured__scroll::-webkit-scrollbar {
   display: none;
 }
@@ -132,7 +130,6 @@ button {
   transform: scale(0.88);
   transition: transform 0.28s ease;
 }
-
 .featured-card.is-active {
   transform: scale(1.115);
 }
@@ -165,11 +162,9 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-
 .featured__btn-en {
   font-size: 1.25rem;
 }
-
 .featured__btn-jp {
   font-size: 0.75rem;
 }
@@ -202,7 +197,6 @@ button {
   font-size: 1.6875rem;
   cursor: pointer;
 }
-
 .bottom-nav__button--add {
   font-size: 2.625rem;
   font-weight: 300;
@@ -222,7 +216,6 @@ button {
   border-radius: 1.25rem;
   background: #fff;
 }
-
 .gallery__inner {
   width: calc(100% - 2.5rem);
   margin-inline: auto;
@@ -232,18 +225,15 @@ button {
   width: calc(100% - 2.5rem);
   margin-inline: auto;
 }
-
 .groups-to {
   color: #fff;
   font-weight: bold;
 }
-
 .groups__list {
   margin-top: 0.9375rem;
   display: grid;
   gap: 15px;
 }
-
 .groups__unit {
   background-color: #32f20b;
   padding: 0.9375rem 1.25rem;
@@ -253,12 +243,10 @@ button {
   gap: 0.9375rem;
   border-radius: 1.25rem;
 }
-
 .groups__unit img {
   width: 40px;
   border-radius: 0.4375rem;
 }
-
 .groups__unit.is-selected {
   background-color: #ff0060;
   color: #fff;
@@ -276,9 +264,7 @@ button {
   justify-content: space-between;
   pointer-events: none;
 }
-
-.btns__cancel,
-.btns__check {
+.btns__cancel, .btns__check {
   display: grid;
   place-items: center;
   width: 3.4375rem;
@@ -293,7 +279,6 @@ button {
   cursor: pointer;
   pointer-events: auto;
 }
-
 /*# sourceMappingURL=meso.css.map */
 
 /* paint.htmlで描いた画像 */
@@ -305,7 +290,6 @@ button {
   overflow: hidden;
   border-radius: inherit;
 }
-
 .gallery-card__drawing {
   display: block;
   width: 100%;
