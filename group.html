@@ -21,8 +21,7 @@
         <main class="main">
             <section class="featured" aria-label="グループのピックアップ">
 
-                <span class="featured-group__label">グループ名グループ名グループ名
-                </span>
+                <span class="featured-group__label" id="selected-group-name">グループ名</span>
 
                 <div class="featured__scroll">
                     <div class="featured__track">
@@ -37,8 +36,8 @@
                     </div>
                 </div>
 
-                <button class="featured__btn">
-                    <a href="#">
+                <button class="featured__btn" type="button" onclick="location.href='paint.html'">
+                    <a href="paint.html">
                         <p class="featured__btn-en">doodle</p>
                         <p class="featured__btn-jp">らくがきをする</p>
                     </a>
@@ -54,6 +53,8 @@
     </div>
 
     <script src="./meso.js"></script>
+    <script src="./group-name.js"></script>
+    <script src="./swipe-back.js"></script>
 </body>
 
 </html>

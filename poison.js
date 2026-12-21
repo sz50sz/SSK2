@@ -138,8 +138,15 @@
         item.className = 'group-list__item';
         const link = document.createElement('a');
         link.className = 'group-link';
-        link.href = '#';
+        // 選択したルーム名をURLとLocalStorageの両方でgroup.htmlへ渡す
+        link.href = `group.html?room=${encodeURIComponent(room.name)}&pin=${encodeURIComponent(room.pin)}`;
         link.dataset.pin = room.pin;
+        link.addEventListener('click', () => {
+            localStorage.setItem('doodo-selected-room-v1', JSON.stringify({
+                name: room.name,
+                pin: room.pin
+            }));
+        });
         const icon = document.createElement('span');
         icon.className = 'group-link__icon';
         icon.setAttribute('aria-hidden', 'true');

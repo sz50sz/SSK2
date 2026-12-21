@@ -105,10 +105,99 @@
     });
 })();
 
-const groups = document.querySelectorAll('.groups__unit');
+// index.htmlで作成したルーム一覧をselect.htmlにも表示する
+(() => {
+    const list = document.querySelector('#select-room-list');
+    if (!list) return;
 
-groups.forEach((group) => {
-    group.addEventListener('click', () => {
-        group.classList.toggle('is-selected');
+    const roomsStorageKey = 'doodo-rooms-v1';
+    const selectedStorageKey = 'doodo-select-target-rooms-v1';
+
+    const readRooms = () => {
+        try {
+            const rooms = JSON.parse(localStorage.getItem(roomsStorageKey) || '[]');
+            return Array.isArray(rooms)
+                ? rooms.filter(room => room && typeof room.name === 'string' && room.name.trim())
+                : [];
+        } catch (error) {
+            console.warn('ルーム一覧を読み込めませんでした。', error);
+            return [];
+        }
+    };
+
+    const readSelectedPins = () => {
+        try {
+            const selected = JSON.parse(localStorage.getItem(selectedStorageKey) || '[]');
+            return Array.isArray(selected) ? selected : [];
+        } catch {
+            return [];
+        }
+    };
+
+    const selectedPins = new Set(readSelectedPins());
+    const rooms = readRooms();
+    list.replaceChildren();
+
+    if (rooms.length === 0) {
+        const empty = document.createElement('li');
+        empty.className = 'groups__empty';
+        empty.textContent = 'ルームがありません';
+        list.append(empty);
+        return;
+    }
+
+    rooms.forEach((room, index) => {
+        const item = document.createElement('li');
+        item.className = 'groups__unit';
+        item.dataset.pin = room.pin || '';
+        item.setAttribute('role', 'button');
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('aria-pressed', String(selectedPins.has(room.pin)));
+        if (selectedPins.has(room.pin)) item.classList.add('is-selected');
+
+        const icon = document.createElement('img');
+        icon.src = './images/temp-icon.png';
+        icon.alt = '';
+        icon.setAttribute('aria-hidden', 'true');
+
+        const name = document.createElement('p');
+        name.textContent = room.name;
+        item.append(icon, name);
+
+        const toggleSelection = () => {
+            if (selectedPins.has(room.pin)) {
+                selectedPins.delete(room.pin);
+                item.classList.remove('is-selected');
+            } else {
+                selectedPins.add(room.pin);
+                item.classList.add('is-selected');
+            }
+            item.setAttribute('aria-pressed', String(selectedPins.has(room.pin)));
+            localStorage.setItem(selectedStorageKey, JSON.stringify([...selectedPins]));
+        };
+
+        item.addEventListener('click', toggleSelection);
+        item.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleSelection();
+            }
+        });
+        list.append(item);
     });
-});
+})();
+
+// お絵描き画面で保存した画像を、送信画面の白い枠に表示
+(() => {
+    const galleryCard = document.querySelector('.gallery-card');
+    if (!galleryCard) return;
+
+    const drawing = localStorage.getItem('doodo-drawing');
+    if (!drawing) return;
+
+    const image = document.createElement('img');
+    image.src = drawing;
+    image.alt = '作成したらくがき';
+    image.className = 'gallery-card__drawing';
+    galleryCard.replaceChildren(image);
+})();
