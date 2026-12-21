@@ -26,12 +26,7 @@
             </section>
         </main>
 
-        <nav class="bottom-nav" aria-label="メインメニュー">
-            <button class="bottom-nav__button" type="button" aria-label="通知">🔔</button>
-            <button class="bottom-nav__button" type="button" aria-label="編集">✏️</button>
-            <button class="bottom-nav__button bottom-nav__button--add" type="button" aria-label="追加"
-                aria-expanded="false" aria-controls="add-menu">＋</button>
-        </nav>
+        <div data-include="footer"></div>
 
         <div class="add-menu" id="add-menu" hidden>
             <button class="add-menu__item" type="button" data-open-modal="create">ルームを作成</button>
@@ -55,9 +50,8 @@
         </div>
     </div>
 
-    <script src="./poison.js">
-    </script>
-
+    <script src="./footer-loader.js"></script>
+    <script src="./poison.js"></script>
     <script src="./swipe-back.js"></script>
 </body>
 
