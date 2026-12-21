@@ -63,6 +63,8 @@ button {
   flex: 1;
   flex-direction: column;
   min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 6.25rem;
 }
 
 .site-header__inner {
@@ -168,15 +170,17 @@ button {
 }
 
 .bottom-nav {
-  position: absolute;
-  right: 1.25rem;
+  position: fixed;
+  right: auto;
+  left: 50%;
   bottom: 0.625rem;
-  left: 1.25rem;
+  transform: translateX(-50%);
   z-index: 2;
+  width: min(calc(100% - 2.5rem), 22.625rem);
+  height: 3.625rem;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  height: 3.625rem;
   border-radius: 62.4375rem;
   background: rgba(255, 255, 255, 0.7);
 }
@@ -205,6 +209,7 @@ button {
 
 .gallery {
   display: grid;
+  flex-shrink: 0;
   margin: 3.125rem auto;
   width: 18.75rem;
   height: 18.75rem;
@@ -242,27 +247,36 @@ button {
   width: 40px;
   border-radius: 0.4375rem;
 }
+.groups__unit.is-selected {
+  background-color: #ff0060;
+  color: #fff;
+}
 
 .btns {
+  position: fixed;
+  left: 50%;
+  right: auto;
+  bottom: 4.6875rem;
+  transform: translateX(-50%);
+  width: min(calc(100% - 2.5rem), 22.625rem);
+  z-index: 3;
   display: flex;
   justify-content: space-between;
+  pointer-events: none;
 }
-.btns__cancel {
+.btns__cancel, .btns__check {
+  display: grid;
+  place-items: center;
+  width: 3.4375rem;
+  height: 3.4375rem;
+  padding: 0;
+  border: 0.125rem solid #fff;
+  border-radius: 50%;
   background-color: #ff0060;
   color: #fff;
-  font-size: 2rem;
-  font-weight: bold;
-  padding: 0.3125rem 0.9375rem;
-  width: 3.4375rem;
-  border-radius: 100%;
-}
-.btns__check {
-  background-color: #ff0060;
-  color: #fff;
-  font-size: 2rem;
-  font-weight: bold;
-  padding: 0.3125rem 0.9375rem;
-  width: 3.4375rem;
-  border-radius: 100%;
+  font-size: 1.625rem;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
 }
 /*# sourceMappingURL=meso.css.map */

@@ -104,3 +104,11 @@
         updateActive();
     });
 })();
+
+const groups = document.querySelectorAll('.groups__unit');
+
+groups.forEach((group) => {
+    group.addEventListener('click', () => {
+        group.classList.toggle('is-selected');
+    });
+});
