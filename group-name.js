@@ -1,29 +1,31 @@
-// index.htmlで選択したルーム名をgroup.htmlの #selected-group-name に表示する
+// index.htmlで選択したルーム名・コードをgroup.htmlに表示する
 (() => {
     const label = document.getElementById('selected-group-name');
+    const codeLabel = document.getElementById('selected-group-code');
     if (!label) return;
 
-    // URLで渡されたルーム名を最優先（日本語・記号もdecodeURIComponentで復元）
     const params = new URLSearchParams(window.location.search);
+    let selectedRoom = null;
     const roomNameFromUrl = params.get('room');
+    const codeFromUrl = params.get('code');
 
     if (roomNameFromUrl && roomNameFromUrl.trim()) {
-        label.textContent = roomNameFromUrl;
-        const pin = params.get('pin') || '';
-        localStorage.setItem('doodo-selected-room-v1', JSON.stringify({
-            name: roomNameFromUrl,
-            pin
-        }));
-        return;
+        selectedRoom = { name: roomNameFromUrl, code: codeFromUrl || '' };
+        localStorage.setItem('doodo-selected-room-v1', JSON.stringify(selectedRoom));
+    } else {
+        try { selectedRoom = JSON.parse(localStorage.getItem('doodo-selected-room-v1') || 'null'); }
+        catch (error) { console.warn('選択中のルーム情報を読み込めませんでした。', error); }
     }
 
-    // URLパラメータがない場合はLocalStorageに保存した選択中ルームを使う
-    try {
-        const selectedRoom = JSON.parse(localStorage.getItem('doodo-selected-room-v1') || 'null');
-        if (selectedRoom && typeof selectedRoom.name === 'string' && selectedRoom.name.trim()) {
-            label.textContent = selectedRoom.name;
+    if (selectedRoom && typeof selectedRoom.name === 'string') {
+        label.textContent = selectedRoom.name;
+        if (!selectedRoom.code) {
+            try {
+                const rooms = JSON.parse(localStorage.getItem('doodo-rooms-v1') || '[]');
+                const matched = rooms.find(room => room.name === selectedRoom.name);
+                selectedRoom.code = matched?.code || matched?.pin || '';
+            } catch { /* 表示できるコードがない場合は空欄 */ }
         }
-    } catch (error) {
-        console.warn('選択中のルーム名を読み込めませんでした。', error);
+        if (codeLabel) codeLabel.textContent = selectedRoom.code ? `コード: ${selectedRoom.code}` : 'コード: 未設定';
     }
 })();

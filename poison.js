@@ -90,126 +90,157 @@
         updateActive();
     });
 })();
-// ルーム作成・PINコード参加（このデモでは同じブラウザ内に保存）
+// ルーム作成・コード参加
 (() => {
     const initializeRoomControls = () => {
-    const addButton = document.querySelector('.bottom-nav__button--add');
-    const addMenu = document.querySelector('#add-menu');
-    const backdrop = document.querySelector('#modal-backdrop');
-    const modalTitle = document.querySelector('#room-modal-title');
-    const confirmButton = document.querySelector('#room-modal-confirm');
-    const form = document.querySelector('#room-form');
-    const input = document.querySelector('#room-input');
-    const inputLabel = document.querySelector('#room-input-label');
-    const error = document.querySelector('#room-error');
-    const list = document.querySelector('.group-list');
-    const track = document.querySelector('.featured__track');
-    const storageKey = 'doodo-rooms-v1';
-    let modalMode = 'create';
+        const addButton = document.querySelector('.bottom-nav__button--add');
+        const addMenu = document.querySelector('#add-menu');
+        const backdrop = document.querySelector('#modal-backdrop');
+        const modalTitle = document.querySelector('#room-modal-title');
+        const confirmButton = document.querySelector('#room-modal-confirm');
+        const form = document.querySelector('#room-form');
+        const input = document.querySelector('#room-input');
+        const inputLabel = document.querySelector('#room-input-label');
+        const error = document.querySelector('#room-error');
+        const list = document.querySelector('.group-list');
+        const storageKey = 'doodo-rooms-v1';
+        let modalMode = 'create';
 
-    const readRooms = () => {
-        try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
-        catch { return []; }
-    };
-    const saveRooms = rooms => localStorage.setItem(storageKey, JSON.stringify(rooms));
-    const makePin = rooms => {
-        let pin;
-        do { pin = String(Math.floor(100000 + Math.random() * 900000)); }
-        while (rooms.some(room => room.pin === pin));
-        return pin;
-    };
-    const closeMenu = () => { addMenu.hidden = true; addButton.setAttribute('aria-expanded', 'false'); };
-    const closeModal = () => { backdrop.hidden = true; error.textContent = ''; input.value = ''; };
-    const openModal = mode => {
-        modalMode = mode;
-        closeMenu();
-        modalTitle.textContent = mode === 'create' ? '新しいルーム' : 'コードで参加';
-        inputLabel.textContent = mode === 'create' ? 'ルーム名' : 'PINコード';
-        input.placeholder = mode === 'create' ? 'ルーム名(15文字以内)' : 'PINコード';
-        input.maxLength = mode === 'create' ? 15 : 6;
-        input.inputMode = mode === 'create' ? 'text' : 'numeric';
-        input.value = '';
-        confirmButton.textContent = mode === 'create' ? '✓' : '➜';
-        confirmButton.setAttribute('aria-label', mode === 'create' ? 'ルームを作成' : 'コードで参加');
-        backdrop.hidden = false;
-        requestAnimationFrame(() => input.focus());
-    };
-    const addRoomToView = (room, isNew = false) => {
-        const item = document.createElement('li');
-        item.className = 'group-list__item';
-        const link = document.createElement('a');
-        link.className = 'group-link';
-        // 選択したルーム名をURLとLocalStorageの両方でgroup.htmlへ渡す
-        link.href = `group.html?room=${encodeURIComponent(room.name)}&pin=${encodeURIComponent(room.pin)}`;
-        link.dataset.pin = room.pin;
-        link.addEventListener('click', () => {
-            localStorage.setItem('doodo-selected-room-v1', JSON.stringify({
-                name: room.name,
-                pin: room.pin
-            }));
+        const readRooms = () => {
+            try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
+            catch { return []; }
+        };
+        const saveRooms = rooms => localStorage.setItem(storageKey, JSON.stringify(rooms));
+        const randomHex = byteLength => {
+            const bytes = new Uint8Array(byteLength);
+            crypto.getRandomValues(bytes);
+            return [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+        };
+        // ルーム名をコードに含め、さらに96bitの乱数を付けてブラウザをまたいでも衝突しにくくする。
+        const makeRoomCode = name => {
+            const encodedName = btoa(unescape(encodeURIComponent(name)))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+            return `DD-${encodedName}-${randomHex(12)}`;
+        };
+        const decodeRoomCode = code => {
+            const match = /^DD-([A-Za-z0-9_-]+)-([A-F0-9]{24})$/i.exec(code.trim());
+            if (!match) return null;
+            try {
+                const base64 = match[1].replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - match[1].length % 4) % 4);
+                const name = decodeURIComponent(escape(atob(base64)));
+                return name.trim() ? { name, code: `DD-${match[1]}-${match[2].toUpperCase()}` } : null;
+            } catch { return null; }
+        };
+        const closeMenu = () => {
+            if (addMenu) addMenu.hidden = true;
+            addButton?.setAttribute('aria-expanded', 'false');
+        };
+        const closeModal = () => {
+            backdrop.hidden = true;
+            error.textContent = '';
+            input.value = '';
+        };
+        const openModal = mode => {
+            modalMode = mode;
+            closeMenu();
+            modalTitle.textContent = mode === 'create' ? '新しいルーム' : 'コードで参加';
+            inputLabel.textContent = mode === 'create' ? 'ルーム名' : 'ルームコード';
+            input.placeholder = mode === 'create' ? 'ルーム名(15文字以内)' : 'DD-から始まるコード';
+            input.maxLength = mode === 'create' ? 15 : 160;
+            input.inputMode = 'text';
+            input.value = '';
+            confirmButton.textContent = mode === 'create' ? '✓' : '➜';
+            confirmButton.setAttribute('aria-label', mode === 'create' ? 'ルームを作成' : 'コードで参加');
+            backdrop.hidden = false;
+            requestAnimationFrame(() => input.focus());
+        };
+        const addRoomToView = (room, isNew = false) => {
+            if (list) {
+                const item = document.createElement('li');
+                item.className = 'group-list__item';
+                const link = document.createElement('a');
+                link.className = 'group-link';
+                link.href = `group.html?room=${encodeURIComponent(room.name)}&code=${encodeURIComponent(room.code)}`;
+                link.dataset.code = room.code;
+                link.addEventListener('click', () => {
+                    localStorage.setItem('doodo-selected-room-v1', JSON.stringify({ name: room.name, code: room.code }));
+                });
+                const icon = document.createElement('span');
+                icon.className = 'group-link__icon';
+                icon.setAttribute('aria-hidden', 'true');
+                const name = document.createElement('span');
+                name.className = 'group-link__name';
+                name.textContent = room.name;
+                link.append(icon, name);
+                item.append(link);
+                list.append(item);
+                if (isNew) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+            }
+            window.addFeaturedRoom?.(room);
+        };
+
+        // 以前作成したルームにもコードを付与して保存する。
+        let rooms = readRooms().filter(room => !room.seeded && room.name !== 'グループ名');
+        rooms.forEach(room => {
+            if (!room.code) room.code = makeRoomCode(room.name);
+            room.pin = room.code; // 旧データとの互換用
         });
-        const icon = document.createElement('span');
-        icon.className = 'group-link__icon';
-        icon.setAttribute('aria-hidden', 'true');
-        const name = document.createElement('span');
-        name.className = 'group-link__name';
-        name.textContent = room.name;
-        link.append(icon, name);
-        item.append(link);
-        if (list) {
-            list.append(item);
-            if (isNew) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-        }
+        saveRooms(rooms);
+        rooms.forEach(room => addRoomToView(room));
 
-        window.addFeaturedRoom?.(room);
-    };
+        if (!addButton || !addMenu || !backdrop || !modalTitle || !confirmButton || !form || !input || !inputLabel || !error) return;
 
-    // 仮置きしていた「グループ名」は初期ルームとして扱わず、作成済みルームだけを表示する。
-    let rooms = readRooms().filter(room => !room.seeded && room.name !== 'グループ名');
-    saveRooms(rooms);
-    rooms.forEach(room => addRoomToView(room));
+        addButton.addEventListener('click', () => {
+            const willOpen = addMenu.hidden;
+            addMenu.hidden = !willOpen;
+            addButton.setAttribute('aria-expanded', String(willOpen));
+        });
+        document.querySelectorAll('[data-open-modal]').forEach(button => {
+            button.addEventListener('click', () => openModal(button.dataset.openModal));
+        });
+        document.addEventListener('click', event => {
+            if (!addMenu.hidden && !addMenu.contains(event.target) && !addButton.contains(event.target)) closeMenu();
+        });
+        backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(); });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeModal(); closeMenu(); } });
 
-    if (!addButton || !addMenu || !backdrop || !modalTitle || !confirmButton || !form || !input || !inputLabel || !error) return;
+        const submit = () => {
+            const value = input.value.trim();
+            error.textContent = '';
+            if (modalMode === 'create') {
+                if (!value) { error.textContent = 'ルーム名を入力してね'; input.focus(); return; }
+                if (rooms.some(room => room.name === value)) { error.textContent = '同じ名前のルームがあるよ'; input.focus(); return; }
+                const room = { name: value, code: makeRoomCode(value), seeded: false };
+                room.pin = room.code;
+                rooms.push(room);
+                saveRooms(rooms);
+                addRoomToView(room, true);
+                closeModal();
+                return;
+            }
 
-    addButton.addEventListener('click', () => {
-        const willOpen = addMenu.hidden;
-        addMenu.hidden = !willOpen;
-        addButton.setAttribute('aria-expanded', String(willOpen));
-    });
-    document.querySelectorAll('[data-open-modal]').forEach(button => {
-        button.addEventListener('click', () => openModal(button.dataset.openModal));
-    });
-    document.addEventListener('click', event => {
-        if (!addMenu.hidden && !addMenu.contains(event.target) && !addButton.contains(event.target)) closeMenu();
-    });
-    backdrop.addEventListener('click', event => { if (event.target === backdrop) closeModal(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') { closeModal(); closeMenu(); } });
-
-    const submit = () => {
-        const value = input.value.trim();
-        error.textContent = '';
-        if (modalMode === 'create') {
-            if (!value) { error.textContent = 'ルーム名を入力してね'; input.focus(); return; }
-            if (rooms.some(room => room.name === value)) { error.textContent = '同じ名前のルームがあるよ'; input.focus(); return; }
-            const room = { name: value, pin: makePin(rooms), seeded: false };
+            const joined = decodeRoomCode(value);
+            if (!joined) {
+                error.textContent = 'コードが正しくないみたい。もう一度確認してね';
+                input.focus();
+                return;
+            }
+            if (rooms.some(room => room.code === joined.code)) {
+                error.textContent = 'このルームにはすでに参加しているよ';
+                input.focus();
+                return;
+            }
+            // コード内のルーム名を復元して、このブラウザのルーム一覧に追加する。
+            const room = { name: joined.name, code: joined.code, pin: joined.code, joined: true, seeded: false };
             rooms.push(room);
             saveRooms(rooms);
             addRoomToView(room, true);
             closeModal();
-        } else {
-            // PINコード参加は画面遷移のみ。参加処理は今後実装する。
-            closeModal();
-        }
-    };
-    confirmButton.addEventListener('click', submit);
-    form.addEventListener('submit', event => { event.preventDefault(); submit(); });
-    input.addEventListener('input', () => { if (modalMode === 'join') input.value = input.value.replace(/\D/g, '').slice(0, 6); });
+        };
+        confirmButton.addEventListener('click', submit);
+        form.addEventListener('submit', event => { event.preventDefault(); submit(); });
     };
 
-    // 共通フッターの読み込み完了後に、追加ボタンのイベントを登録する。
-    if (document.querySelector('.bottom-nav__button--add')) {
-        initializeRoomControls();
-    } else {
-        document.addEventListener('footer:loaded', initializeRoomControls, { once: true });
-    }
+    if (document.querySelector('.bottom-nav__button--add')) initializeRoomControls();
+    else document.addEventListener('footer:loaded', initializeRoomControls, { once: true });
 })();
