@@ -105,29 +105,43 @@
     });
 })();
 
-// index.htmlで作成したルーム一覧をselect.htmlにも表示する
+// ルーム一覧・複数選択・送信
 (() => {
     const list = document.querySelector('#select-room-list');
     if (!list) return;
 
+    const buttons = document.querySelector('.btns');
+    const cancel = document.querySelector('.btns__cancel');
+    const check = document.querySelector('.btns__check');
+    const popup = document.querySelector('.send-popup');
+
     const roomsStorageKey = 'doodo-rooms-v1';
     const selectedStorageKey = 'doodo-select-target-rooms-v1';
 
+    let isSending = false;
+
     const readRooms = () => {
         try {
-            const rooms = JSON.parse(localStorage.getItem(roomsStorageKey) || '[]');
+            const rooms = JSON.parse(
+                localStorage.getItem(roomsStorageKey) || '[]'
+            );
+
             return Array.isArray(rooms)
-                ? rooms.filter(room => room && typeof room.name === 'string' && room.name.trim())
+                ? rooms.filter(room =>
+                    room && typeof room.name === 'string' && room.name.trim()
+                )
                 : [];
-        } catch (error) {
-            console.warn('ルーム一覧を読み込めませんでした。', error);
+        } catch {
             return [];
         }
     };
 
     const readSelectedPins = () => {
         try {
-            const selected = JSON.parse(localStorage.getItem(selectedStorageKey) || '[]');
+            const selected = JSON.parse(
+                localStorage.getItem(selectedStorageKey) || '[]'
+            );
+
             return Array.isArray(selected) ? selected : [];
         } catch {
             return [];
@@ -136,6 +150,18 @@
 
     const selectedPins = new Set(readSelectedPins());
     const rooms = readRooms();
+
+    const updateMode = () => {
+        if (buttons) {
+            buttons.hidden = selectedPins.size === 0 || isSending;
+        }
+
+        localStorage.setItem(
+            selectedStorageKey,
+            JSON.stringify([...selectedPins])
+        );
+    };
+
     list.replaceChildren();
 
     if (rooms.length === 0) {
@@ -143,48 +169,88 @@
         empty.className = 'groups__empty';
         empty.textContent = 'ルームがありません';
         list.append(empty);
+        updateMode();
         return;
     }
 
-    rooms.forEach((room, index) => {
+    rooms.forEach(room => {
         const item = document.createElement('li');
         item.className = 'groups__unit';
         item.dataset.pin = room.pin || '';
         item.setAttribute('role', 'button');
         item.setAttribute('tabindex', '0');
-        item.setAttribute('aria-pressed', String(selectedPins.has(room.pin)));
-        if (selectedPins.has(room.pin)) item.classList.add('is-selected');
 
         const icon = document.createElement('img');
         icon.src = './images/temp-icon.png';
         icon.alt = '';
-        icon.setAttribute('aria-hidden', 'true');
 
         const name = document.createElement('p');
         name.textContent = room.name;
+
         item.append(icon, name);
 
+        const updateItem = () => {
+            const selected = selectedPins.has(room.pin);
+            item.classList.toggle('is-selected', selected);
+            item.setAttribute('aria-pressed', String(selected));
+        };
+
         const toggleSelection = () => {
+            if (isSending) return;
+
             if (selectedPins.has(room.pin)) {
                 selectedPins.delete(room.pin);
-                item.classList.remove('is-selected');
             } else {
                 selectedPins.add(room.pin);
-                item.classList.add('is-selected');
             }
-            item.setAttribute('aria-pressed', String(selectedPins.has(room.pin)));
-            localStorage.setItem(selectedStorageKey, JSON.stringify([...selectedPins]));
+
+            updateItem();
+            updateMode();
         };
 
         item.addEventListener('click', toggleSelection);
+
         item.addEventListener('keydown', event => {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 toggleSelection();
             }
         });
+
+        updateItem();
         list.append(item);
     });
+
+    // ✕で選択解除
+    cancel?.addEventListener('click', () => {
+        if (isSending) return;
+
+        selectedPins.clear();
+
+        list.querySelectorAll('.groups__unit').forEach(item => {
+            item.classList.remove('is-selected');
+            item.setAttribute('aria-pressed', 'false');
+        });
+
+        updateMode();
+    });
+
+    // ✓で送信完了を表示
+    check?.addEventListener('click', () => {
+        if (isSending || selectedPins.size === 0 || !popup) return;
+
+        isSending = true;
+        updateMode();
+
+        popup.hidden = false;
+
+        setTimeout(() => {
+            localStorage.removeItem(selectedStorageKey);
+            window.location.href = './index.html';
+        }, 1200);
+    });
+
+    updateMode();
 })();
 
 // お絵描き画面で保存した画像を、送信画面の白い枠に表示
