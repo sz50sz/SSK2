@@ -7,6 +7,19 @@ if (canvas) {
     const sizeButtons = document.querySelectorAll(".tools__size-button");
     const eraserButton = document.getElementById("eraser");
     const clearButton = document.getElementById("clearButton");
+    const doneButton = document.getElementById("done");
+
+    if (doneButton) {
+        doneButton.addEventListener("click", () => {
+            // 描いた内容を画像として保存し、select.htmlでそのまま表示する
+            try {
+                localStorage.setItem("doodo-drawing", canvas.toDataURL("image/png"));
+            } catch (error) {
+                console.error("描画データを保存できませんでした", error);
+            }
+            window.location.href = "select.html";
+        });
+    }
 
     let currentColor = "#000000";
     let currentSize = 2;
