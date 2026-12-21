@@ -92,6 +92,7 @@
 })();
 // ルーム作成・PINコード参加（このデモでは同じブラウザ内に保存）
 (() => {
+    const initializeRoomControls = () => {
     const addButton = document.querySelector('.bottom-nav__button--add');
     const addMenu = document.querySelector('#add-menu');
     const backdrop = document.querySelector('#modal-backdrop');
@@ -155,19 +156,20 @@
         name.textContent = room.name;
         link.append(icon, name);
         item.append(link);
-        list.append(item);
+        if (list) {
+            list.append(item);
+            if (isNew) list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
+        }
 
         window.addFeaturedRoom?.(room);
-        if (isNew) {
-            list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-
-        }
     };
 
     // 仮置きしていた「グループ名」は初期ルームとして扱わず、作成済みルームだけを表示する。
     let rooms = readRooms().filter(room => !room.seeded && room.name !== 'グループ名');
     saveRooms(rooms);
     rooms.forEach(room => addRoomToView(room));
+
+    if (!addButton || !addMenu || !backdrop || !modalTitle || !confirmButton || !form || !input || !inputLabel || !error) return;
 
     addButton.addEventListener('click', () => {
         const willOpen = addMenu.hidden;
@@ -202,4 +204,12 @@
     confirmButton.addEventListener('click', submit);
     form.addEventListener('submit', event => { event.preventDefault(); submit(); });
     input.addEventListener('input', () => { if (modalMode === 'join') input.value = input.value.replace(/\D/g, '').slice(0, 6); });
+    };
+
+    // 共通フッターの読み込み完了後に、追加ボタンのイベントを登録する。
+    if (document.querySelector('.bottom-nav__button--add')) {
+        initializeRoomControls();
+    } else {
+        document.addEventListener('footer:loaded', initializeRoomControls, { once: true });
+    }
 })();
