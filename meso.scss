@@ -94,6 +94,8 @@ button {
     flex: 1;
     flex-direction: column;
     min-height: 0;
+    overflow-y: auto;
+    padding-bottom: rem(100);
 }
 
 .site-header {
@@ -204,15 +206,20 @@ button {
 
 // Bottom navigation
 .bottom-nav {
-    position: absolute;
-    right: rem(20);
+    position: fixed;
+    right: auto;
+    left: 50%;
     bottom: rem(10);
-    left: rem(20);
+    transform: translateX(-50%);
     z-index: 2;
+
+    width: min(calc(100% - #{rem(40)}), #{rem(362)});
+    height: rem(58);
+
     display: flex;
     align-items: center;
     justify-content: space-around;
-    height: rem(58);
+
     border-radius: rem(999);
     background: $color-nav-background;
 }
@@ -243,6 +250,7 @@ button {
 
 .gallery {
     display: grid;
+    flex-shrink: 0;
     margin: rem(50) auto;
     width: rem(300);
     height: rem(300);
@@ -284,30 +292,40 @@ button {
             width: 40px;
             border-radius: rem(7);
         }
+
+        &.is-selected {
+            background-color: $color-accent-pink;
+            color: $color-white;
+        }
     }
 }
 
 .btns {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    bottom: rem(75);
+    transform: translateX(-50%);
+    width: min(calc(100% - #{rem(40)}), #{rem(362)});
+    z-index: 3;
     display: flex;
     justify-content: space-between;
+    pointer-events: none;
 
-    &__cancel {
-        background-color: $color-accent-pink;
-        color: $color-white;
-        font-size: rem(32);
-        font-weight: bold;
-        padding: rem(5) rem(15);
-        width: rem(55);
-        border-radius: 100%;
-    }
-
+    &__cancel,
     &__check {
+        display: grid;
+        place-items: center;
+        width: rem(55);
+        height: rem(55);
+        padding: 0;
+        border: rem(2) solid $color-white;
+        border-radius: 50%;
         background-color: $color-accent-pink;
         color: $color-white;
-        font-size: rem(32);
-        font-weight: bold;
-        padding: rem(5) rem(15);
-        width: rem(55);
-        border-radius: 100%;
+        font-size: rem(26);
+        line-height: 1;
+        cursor: pointer;
+        pointer-events: auto;
     }
 }
