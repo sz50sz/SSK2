@@ -280,6 +280,27 @@ button {
   pointer-events: auto;
 }
 
+.btns[hidden],
+.send-popup[hidden] {
+  display: none;
+}
+
+.send-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  padding: 2.5rem 3.4375rem;
+  border-radius: 1.25rem;
+  background-color: #32f20b;
+  color: #000;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
 .animation {
   position: relative;
   width: 100%;
@@ -342,22 +363,3 @@ button {
   }
 }
 /*# sourceMappingURL=meso.css.map */
-=======
-/*# sourceMappingURL=meso.css.map */
-
-/* paint.htmlで描いた画像 */
-.gallery-card {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: inherit;
-}
-.gallery-card__drawing {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-

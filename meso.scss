@@ -330,6 +330,28 @@ button {
     }
 }
 
+.btns[hidden],
+.send-popup[hidden] {
+    display: none;
+}
+
+.send-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+
+    padding: rem(40) rem(55);
+    border-radius: rem(20);
+    background-color: $color-neon-green;
+    color: $color-black;
+    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .3);
+}
+
 .animation {
     position: relative;
     width: 100%;
