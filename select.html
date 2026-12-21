@@ -29,11 +29,12 @@
             </section>
         </main>
 
-        <div class="btns">
-            <button class="btns__cancel">
+        <div class="btns" hidden>
+            <button class="btns__cancel" type="button" aria-label="選択解除">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <button class="btns__check">
+
+            <button class="btns__check" type="button" aria-label="送信">
                 <i class="fa-solid fa-check"></i>
             </button>
         </div>
@@ -43,6 +44,10 @@
             <button class="bottom-nav__button" type="button" aria-label="編集">✏️</button>
             <button class="bottom-nav__button bottom-nav__button--add" type="button" aria-label="追加">＋</button>
         </nav>
+    </div>
+
+    <div class="send-popup" role="status" hidden>
+        送信されました！
     </div>
 
     <script src="./meso.js"></script>
