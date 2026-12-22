@@ -1,8 +1,8 @@
 @use "sass:math";
 
 // Variables
-$site-width: rem(402);
-$inner-gutter: rem(20);
+$site-width: 402px;
+$inner-gutter: 20px;
 $color-black: #000;
 $color-white: #fff;
 $color-text: $color-black;
@@ -249,7 +249,7 @@ button {
     border: 0;
     background: transparent;
     color: $color-black;
-    font-size: rem(27);
+    font-size: rem(26);
     cursor: pointer;
 
     &--add {
@@ -258,6 +258,7 @@ button {
         line-height: 1;
     }
 }
+
 // 初期表示・無限ループの位置補正時は拡大縮小アニメーションを無効化
 .featured-card.no-transition {
     transition: none !important;
@@ -276,7 +277,9 @@ button {
     background: rgba($color-white, 0.94);
     backdrop-filter: blur(rem(12));
 
-    &[hidden] { display: none; }
+    &[hidden] {
+        display: none;
+    }
 }
 
 .add-menu__item {
@@ -302,7 +305,9 @@ button {
     padding: rem(20);
     background: rgba($color-black, 0.68);
 
-    &[hidden] { display: none; }
+    &[hidden] {
+        display: none;
+    }
 }
 
 .room-modal {
@@ -359,7 +364,9 @@ button {
     font: inherit;
     font-size: rem(12);
 
-    &:focus-visible { outline: rem(2) solid $color-accent-pink; }
+    &:focus-visible {
+        outline: rem(2) solid $color-accent-pink;
+    }
 }
 
 .room-modal__error {

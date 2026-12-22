@@ -37,7 +37,7 @@ button {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 25.125rem;
+  max-width: 402px;
   height: 100vh;
   height: 100svh;
   margin-inline: auto;
@@ -128,7 +128,7 @@ button {
 }
 
 .groups {
-  width: calc(100% - 2.5rem);
+  width: calc(100% - 40px);
   margin-inline: auto;
   flex: 1 1 auto;
   min-height: 0;
@@ -179,7 +179,7 @@ button {
 
 .group-link__notification {
   position: absolute;
-  top: -0.3125rem;
+  top: -rem(5);
   right: 0;
   display: grid;
   width: 1.375rem;
@@ -215,15 +215,15 @@ button {
   border: 0;
   background: transparent;
   color: #000;
-  font-size: 1.6875rem;
+  font-size: 1.625rem;
   cursor: pointer;
 }
 .bottom-nav__button--add {
   font-size: 2.625rem;
   font-weight: 300;
   line-height: 1;
-}/*# sourceMappingURL=style.css.map */
-/* 初期表示・無限ループの位置補正時は拡大縮小アニメーションを無効化 */
+}
+
 .featured-card.no-transition {
   transition: none !important;
 }
@@ -240,7 +240,10 @@ button {
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(0.75rem);
 }
-.add-menu[hidden] { display: none; }
+.add-menu[hidden] {
+  display: none;
+}
+
 .add-menu__item {
   display: block;
   width: 100%;
@@ -254,6 +257,7 @@ button {
   font-weight: 700;
   cursor: pointer;
 }
+
 .modal-backdrop {
   position: absolute;
   inset: 0;
@@ -263,13 +267,17 @@ button {
   padding: 1.25rem;
   background: rgba(0, 0, 0, 0.68);
 }
-.modal-backdrop[hidden] { display: none; }
+.modal-backdrop[hidden] {
+  display: none;
+}
+
 .room-modal {
   width: 100%;
   padding: 1.125rem 1.25rem 1.5rem;
   border-radius: 1.875rem;
   background: #f5f5f5;
 }
+
 .room-modal__heading {
   display: flex;
   align-items: center;
@@ -278,7 +286,14 @@ button {
   min-height: 2.125rem;
   margin-bottom: 1.25rem;
 }
-.room-modal__title { margin: 0; color: #000; font-size: 1rem; font-weight: 700; }
+
+.room-modal__title {
+  margin: 0;
+  color: #000;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
 .room-modal__confirm {
   position: absolute;
   top: 50%;
@@ -297,6 +312,7 @@ button {
   line-height: 1;
   cursor: pointer;
 }
+
 .room-modal__input {
   width: 100%;
   height: 2.625rem;
@@ -309,8 +325,17 @@ button {
   font: inherit;
   font-size: 0.75rem;
 }
-.room-modal__input:focus-visible { outline: 0.125rem solid #ff0060; }
-.room-modal__error { min-height: 1rem; margin: 0.3125rem 0.75rem 0; color: #ff0060; font-size: 0.6875rem; }
+.room-modal__input:focus-visible {
+  outline: 0.125rem solid #ff0060;
+}
+
+.room-modal__error {
+  min-height: 1rem;
+  margin: 0.3125rem 0.75rem 0;
+  color: #ff0060;
+  font-size: 0.6875rem;
+}
+
 .visually-hidden {
   position: absolute;
   width: 0.0625rem;
@@ -321,4 +346,4 @@ button {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
+}/*# sourceMappingURL=style.css.map */
