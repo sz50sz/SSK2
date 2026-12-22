@@ -176,8 +176,8 @@
     rooms.forEach(room => {
         const item = document.createElement('li');
         item.className = 'groups__unit';
-        item.dataset.pin = room.pin || '';
-        item.setAttribute('role', 'button');
+        const pin = String(room.code || room.pin || '');
+        item.dataset.pin = pin; item.setAttribute('role', 'button');
         item.setAttribute('tabindex', '0');
 
         const icon = document.createElement('img');
@@ -190,7 +190,7 @@
         item.append(icon, name);
 
         const updateItem = () => {
-            const selected = selectedPins.has(room.pin);
+            const selected = selectedPins.has(pin);
             item.classList.toggle('is-selected', selected);
             item.setAttribute('aria-pressed', String(selected));
         };
@@ -198,10 +198,10 @@
         const toggleSelection = () => {
             if (isSending) return;
 
-            if (selectedPins.has(room.pin)) {
-                selectedPins.delete(room.pin);
+            if (selectedPins.has(pin)) {
+                selectedPins.delete(pin);
             } else {
-                selectedPins.add(room.pin);
+                selectedPins.add(pin);
             }
 
             updateItem();
