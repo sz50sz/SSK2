@@ -27,5 +27,10 @@
             } catch { /* 表示できるコードがない場合は空欄 */ }
         }
         if (codeLabel) codeLabel.textContent = selectedRoom.code ? `コード: ${selectedRoom.code}` : 'コード: 未設定';
+
+        const savedRooms = JSON.parse(localStorage.getItem('doodo-rooms-v1') || '[]');
+        if (codeLabel && savedRooms.some(room => room.solo && room.code === selectedRoom.code)) {
+            codeLabel.hidden = true;
+        }
     }
 })();
