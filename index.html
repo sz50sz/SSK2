@@ -35,6 +35,24 @@
     <script src="./js/poison.js"></script>
     <script src="./js/swipe-back.js"></script>
     <script src="./js/room-api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/supabase.js"></script>
+    <script>
+        async function testConnection() {
+            const { data, error } = await db
+                .from('rooms')
+                .select('*');
+
+            if (error) {
+                console.error('接続失敗:', error);
+                return;
+            }
+
+            console.log('Supabase接続成功！', data);
+        }
+
+        testConnection();
+    </script>
 </body>
 
 </html>
