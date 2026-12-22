@@ -1,108 +1,156 @@
-// 3セットを並べ、同じカード位置のまま中央セットへ戻す無限カルーセル
+// // 3セットを並べ、同じカード位置のまま中央セットへ戻す無限カルーセル
+// (() => {
+//     const carousel = document.querySelector('.featured__scroll');
+//     const track = document.querySelector('.featured__track');
+//     if (!carousel || !track) return;
+
+//     const originals = [...track.querySelectorAll('.featured-card')];
+//     // 絵が1枚もないときは、カルーセルごと隠す
+//     if (originals.length === 0) {
+//         carousel.style.display = 'none';
+//         return;
+//     }
+//     // 1枚だけのときはループさせず、中央に表示する
+//     if (originals.length === 1) {
+//         track.style.minWidth = '100%';
+//         track.style.justifyContent = 'center';
+//         originals[0].classList.add('is-active');
+//         return;
+//     }
+//     const makeSet = (items, setName) => items.map((item, index) => {
+//         const card = item.cloneNode(true);
+//         card.dataset.loopSet = setName;
+//         card.dataset.cardIndex = index;
+//         if (setName !== 'middle') card.setAttribute('aria-hidden', 'true');
+//         return card;
+//     });
+
+//     const before = makeSet(originals, 'before');
+//     const middle = makeSet(originals, 'middle');
+//     const after = makeSet(originals, 'after');
+//     track.replaceChildren(...before, ...middle, ...after);
+
+//     const allCards = [...track.querySelectorAll('.featured-card')];
+//     let scrollTimer;
+//     let isRepositioning = false;
+//     let isInitialized = false;
+
+//     // 初期配置・ループ位置補正では拡大縮小のtransitionを発生させない
+//     const withoutMotion = (callback) => {
+//         allCards.forEach(card => card.classList.add('no-transition'));
+//         callback();
+//         // スタイルを確定させてからtransitionを戻す
+//         void track.offsetWidth;
+//         requestAnimationFrame(() => {
+//             allCards.forEach(card => card.classList.remove('no-transition'));
+//         });
+//     };
+
+//     const getCycleWidth = () => {
+//         const first = track.querySelector('[data-loop-set="before"]');
+//         const middleFirst = track.querySelector('[data-loop-set="middle"]');
+//         return middleFirst.offsetLeft - first.offsetLeft;
+//     };
+
+//     const getNearestCard = () => {
+//         const center = carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
+//         return allCards.reduce((nearest, card) => {
+//             const rect = card.getBoundingClientRect();
+//             const distance = Math.abs(rect.left + rect.width / 2 - center);
+//             return distance < nearest.distance ? { card, distance } : nearest;
+//         }, { card: allCards[0], distance: Infinity }).card;
+//     };
+
+//     const updateActive = () => {
+//         const nearest = getNearestCard();
+//         allCards.forEach(card => card.classList.toggle('is-active', card === nearest));
+//     };
+
+//     const recenterIfNeeded = () => {
+//         if (isRepositioning) return;
+//         const cycleWidth = getCycleWidth();
+//         if (!cycleWidth) return;
+//         const left = carousel.scrollLeft;
+//         // 前後セットに入ったら、同じ見た目のカード位置を中央セットへ移す
+//         if (left < cycleWidth * 0.5 || left > cycleWidth * 1.5) {
+//             isRepositioning = true;
+//             withoutMotion(() => {
+//                 carousel.scrollLeft = left < cycleWidth * 0.5
+//                     ? left + cycleWidth
+//                     : left - cycleWidth;
+//                 updateActive();
+//             });
+//             // 補正によるscrollイベントが終わるまでガード
+//             requestAnimationFrame(() => { isRepositioning = false; });
+//             return;
+//         }
+//         updateActive();
+//         isRepositioning = false;
+//     };
+
+//     const settle = () => {
+//         recenterIfNeeded();
+//         updateActive();
+//     };
+
+//     carousel.addEventListener('scroll', () => {
+//         if (!isRepositioning) updateActive();
+//         clearTimeout(scrollTimer);
+//         scrollTimer = setTimeout(settle, 140);
+//     }, { passive: true });
+//     carousel.addEventListener('scrollend', settle);
+
+//     const initialCard = middle[0];
+//     withoutMotion(() => {
+//         carousel.scrollLeft = initialCard.offsetLeft + initialCard.offsetWidth / 2 - carousel.clientWidth / 2;
+//         updateActive();
+//     });
+//     isInitialized = true;
+
+//     window.addEventListener('resize', () => {
+//         const nearest = getNearestCard();
+//         carousel.scrollLeft = nearest.offsetLeft + nearest.offsetWidth / 2 - carousel.clientWidth / 2;
+//         recenterIfNeeded();
+//         updateActive();
+//     });
+// })();
+
+
+// 絵のカルーセル（ループなし）
 (() => {
     const carousel = document.querySelector('.featured__scroll');
     const track = document.querySelector('.featured__track');
     if (!carousel || !track) return;
 
-    const originals = [...track.querySelectorAll('.featured-card')];
-    if (originals.length < 2) return;
+    const cards = [...track.querySelectorAll('.featured-card')];
+    if (!cards.length) {
+        carousel.style.display = 'none';
+        return;
+    }
 
-    const makeSet = (items, setName) => items.map((item, index) => {
-        const card = item.cloneNode(true);
-        card.dataset.loopSet = setName;
-        card.dataset.cardIndex = index;
-        if (setName !== 'middle') card.setAttribute('aria-hidden', 'true');
-        return card;
-    });
-
-    const before = makeSet(originals, 'before');
-    const middle = makeSet(originals, 'middle');
-    const after = makeSet(originals, 'after');
-    track.replaceChildren(...before, ...middle, ...after);
-
-    const allCards = [...track.querySelectorAll('.featured-card')];
-    let scrollTimer;
-    let isRepositioning = false;
-    let isInitialized = false;
-
-    // 初期配置・ループ位置補正では拡大縮小のtransitionを発生させない
-    const withoutMotion = (callback) => {
-        allCards.forEach(card => card.classList.add('no-transition'));
-        callback();
-        // スタイルを確定させてからtransitionを戻す
-        void track.offsetWidth;
-        requestAnimationFrame(() => {
-            allCards.forEach(card => card.classList.remove('no-transition'));
-        });
-    };
-
-    const getCycleWidth = () => {
-        const first = track.querySelector('[data-loop-set="before"]');
-        const middleFirst = track.querySelector('[data-loop-set="middle"]');
-        return middleFirst.offsetLeft - first.offsetLeft;
-    };
-
-    const getNearestCard = () => {
-        const center = carousel.getBoundingClientRect().left + carousel.clientWidth / 2;
-        return allCards.reduce((nearest, card) => {
-            const rect = card.getBoundingClientRect();
-            const distance = Math.abs(rect.left + rect.width / 2 - center);
-            return distance < nearest.distance ? { card, distance } : nearest;
-        }, { card: allCards[0], distance: Infinity }).card;
-    };
-
+    // 画面の中央に一番近いカードを強調する
     const updateActive = () => {
-        const nearest = getNearestCard();
-        allCards.forEach(card => card.classList.toggle('is-active', card === nearest));
+        const box = carousel.getBoundingClientRect();
+        const center = box.left + box.width / 2;
+        const distance = card => {
+            const rect = card.getBoundingClientRect();
+            return Math.abs(rect.left + rect.width / 2 - center);
+        };
+        const nearest = cards.reduce((a, b) => distance(b) < distance(a) ? b : a);
+        cards.forEach(card => card.classList.toggle('is-active', card === nearest));
     };
 
-    const recenterIfNeeded = () => {
-        if (isRepositioning) return;
-        const cycleWidth = getCycleWidth();
-        if (!cycleWidth) return;
-        const left = carousel.scrollLeft;
-        // 前後セットに入ったら、同じ見た目のカード位置を中央セットへ移す
-        if (left < cycleWidth * 0.5 || left > cycleWidth * 1.5) {
-            isRepositioning = true;
-            withoutMotion(() => {
-                carousel.scrollLeft = left < cycleWidth * 0.5
-                    ? left + cycleWidth
-                    : left - cycleWidth;
-                updateActive();
-            });
-            // 補正によるscrollイベントが終わるまでガード
-            requestAnimationFrame(() => { isRepositioning = false; });
-            return;
-        }
-        updateActive();
-        isRepositioning = false;
-    };
-
-    const settle = () => {
-        recenterIfNeeded();
+    // 最初と最後のカードも中央に来るように、左右に余白をつける
+    const layout = () => {
+        const space = Math.max(0, (carousel.clientWidth - cards[0].offsetWidth) / 2);
+        track.style.width = 'max-content';
+        track.style.paddingInline = `${space}px`;
         updateActive();
     };
 
-    carousel.addEventListener('scroll', () => {
-        if (!isRepositioning) updateActive();
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(settle, 140);
-    }, { passive: true });
-    carousel.addEventListener('scrollend', settle);
-
-    const initialCard = middle[0];
-    withoutMotion(() => {
-        carousel.scrollLeft = initialCard.offsetLeft + initialCard.offsetWidth / 2 - carousel.clientWidth / 2;
-        updateActive();
-    });
-    isInitialized = true;
-
-    window.addEventListener('resize', () => {
-        const nearest = getNearestCard();
-        carousel.scrollLeft = nearest.offsetLeft + nearest.offsetWidth / 2 - carousel.clientWidth / 2;
-        recenterIfNeeded();
-        updateActive();
-    });
+    carousel.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', layout);
+    layout();
 })();
 
 // ルーム一覧・複数選択・送信
